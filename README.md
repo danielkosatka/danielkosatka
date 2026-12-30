@@ -1,93 +1,49 @@
 # Daniel Kosatka
 
-Cybersecurity student focused on internships and entry-level roles in security operations, digital forensics, incident response, vulnerability analysis, and secure systems administration.
+Final-year BSc (Hons) Cybersecurity student at the University of Lancashire (NCSC-certified degree), predicted a First. I'm interested in cloud security and detection engineering, and I'm looking for a graduate or entry-level role starting in 2027.
 
----
-
-## About Me
-
-Cybersecurity student at the University of Central Lancashire with practical experience across digital forensics, Linux-based vulnerability work, information security management, network infrastructure, and secure software development.
-
-Current work is centred on building the technical and analytical skills needed for entry-level cybersecurity roles, with particular interest in SOC, DFIR, vulnerability management, and security-focused infrastructure support.
-
----
-
-## Areas of Focus
-
-- Digital forensics and incident response, including evidence handling, chain of custody, acquisition planning, artifact recovery, and investigation workflows
-- Cloud security detection engineering, including AWS CloudTrail log analysis, event normalization, and detection-as-code mapped to MITRE ATT&CK
-- Vulnerability analysis and attack simulation using Linux-based environments, reconnaissance, mitigation testing, and defensive control evaluation
-- Information security management, including governance, risk assessment, standards, controls, and BYOD security strategy
-- Network and systems administration, including authentication, DNS, DHCP, deployment, monitoring, VPN access, and infrastructure documentation
-- Secure software development in C++ with object-oriented design, inheritance, polymorphism, and maintainable system architecture
-
----
-
-## Technical Skills
-
-- **Security:** incident response, digital evidence handling, forensic analysis, vulnerability assessment, OWASP mapping, risk assessment, control selection
-- **Cloud:** AWS CloudTrail analysis, boto3, detection-as-code (YAML rules), MITRE ATT&CK mapping, DuckDB, Terraform
-- **Systems:** Windows Server, Active Directory, DNS, DHCP, deployment workflows, monitoring, VPN, backup planning, remote administration
-- **Development:** Python, C++, object-oriented programming, design patterns, CLI applications, input validation, maintainable code design
-- **Tooling & Controls:** EnCase workflows, WAF-style prevention, MFA concepts, access control, filtering, and logging-focused defensive measures
-
----
-
-## Featured Projects
-
-### CloudTrail Sentinel — AWS Detection Pipeline (In Progress)
-
-A detection pipeline for AWS CloudTrail logs, built to explore cloud security detection engineering. It ingests control-plane audit events, normalizes them into a consistent schema, and evaluates them against version-controlled detection rules mapped to MITRE ATT&CK. Designed to be offline-first, running end-to-end on bundled sample logs without AWS credentials.
-
-**Highlights:**
-- Ingests CloudTrail records from local disk or S3 (plain and gzip-compressed) via boto3
-- Normalizes inconsistent CloudTrail event formats into a unified 16-field schema
-- Detection rules written as version-controlled YAML mapped to MITRE ATT&CK techniques, following a detection-as-code approach (8 rules planned, including root account abuse, CloudTrail tampering, and GuardDuty disabling)
-- Embedded DuckDB chosen over Elasticsearch for zero-config, single-command setup
-- pytest test suite with GitHub Actions CI
-
-Status: Phase 1 of 4 complete (ingestion and normalization); detection engine and dashboard in development.
-
-[View Repository](https://github.com/danielkosatka/cloudtrail-sentinel)
-
-### Enterprise School Network Infrastructure — Active Directory & Security Lab
-
-A full end-to-end Windows Server network deployment simulating a real-world primary school IT environment. The project covers identity management, web security, automated deployment, infrastructure monitoring, and remote access — all built and documented from scratch.
-
-**Highlights:**
-- Dual domain controller setup (PDC + BDC) with AD replication, DNS, and DHCP
-- Web proxy with LDAP-authenticated content filtering tied to user roles
-- Automated bulk user provisioning via a custom Python script
-- Nagios XI monitoring with service checks and login auditing
-- Application deployment via Group Policy and RDP access restricted by role
-
-[View Repository](https://github.com/MeanyLoL/enterprise-network-deployment)
-
----
+[LinkedIn](https://www.linkedin.com/in/kosatkadaniel) | Manchester / Preston, UK
 
 ## Projects
 
-| Project | Description | Skills |
-|---|---|---|
-| [CloudTrail Sentinel](https://github.com/danielkosatka/cloudtrail-sentinel) | AWS CloudTrail detection pipeline — normalizes control-plane logs and evaluates them against MITRE ATT&CK-mapped YAML rules (in progress) | Python, AWS, boto3, DuckDB, MITRE ATT&CK, Terraform |
-| [Enterprise School Network Lab](https://github.com/MeanyLoL/enterprise-network-deployment) | Full Windows Server AD environment with proxy, monitoring, and automated deployment | Active Directory, Python, Nagios XI, GPO, Networking |
-| [Smart Campus Manager](https://github.com/MeanyLoL/iot-device-management-cpp) | Command-line C++ application for managing smart campus devices across rooms and shared spaces | C++, OOP, Factory Method pattern, CLI design, input validation |
+### [CloudTrail Sentinel](https://github.com/danielkosatka/cloudtrail-sentinel)
 
-*More projects coming soon.*
+[![tests](https://github.com/danielkosatka/cloudtrail-sentinel/actions/workflows/tests.yml/badge.svg)](https://github.com/danielkosatka/cloudtrail-sentinel/actions/workflows/tests.yml)
 
----
+A Python pipeline that reads AWS CloudTrail logs, converts them to one event format and checks them against YAML detection rules mapped to MITRE ATT&CK. It runs on bundled sample logs, so you can try it without an AWS account.
 
-## What I'm Looking For
+- Six rules so far, covering root account use, logging or GuardDuty being switched off, console logins without MFA, admin policies being attached and activity in unapproved regions
+- 75 pytest tests, run on every push with GitHub Actions
+- Next: brute-force and public S3 bucket rules, storage in DuckDB and a dashboard
 
-Interested in cybersecurity internships and entry-level roles in areas such as cloud security, SOC analysis, digital forensics, incident response, vulnerability management, junior security engineering, and security-focused systems administration.
+`Python` `AWS CloudTrail` `YAML` `MITRE ATT&CK` `pytest` `GitHub Actions`
 
----
+### [Kubernetes security lab](https://github.com/danielkosatka/k8s-security-lab)
 
-## Interests
+A 3-node k3s cluster on an isolated network, built with Ansible from a separate management host.
 
-- Digital forensics and incident response
-- Vulnerability research and defensive security
-- Linux and Windows system security
-- Secure infrastructure and access control
-- Security operations and monitoring
-- C++ and low-level systems development
+- SSH by key only, with password and root login disabled on every node
+- `labcheck.py` checks ping, SSH and the Kubernetes API on all nodes
+- Next: CIS benchmark hardening, admission policies and runtime detection with Falco
+
+`Kubernetes` `Ansible` `Linux` `Python` `VMware`
+
+### Dissertation: finding AWS misconfigurations with rules and with an LLM
+
+Comparing Python rules based on Prowler's checks with a Llama model running locally, using IAM, S3 and security group misconfigurations mapped to the CIS AWS Foundations Benchmark. In progress, due spring 2027.
+
+### Coursework
+
+| Project | What it is |
+|---|---|
+| [School network lab](https://github.com/danielkosatka/enterprise-network-deployment) | Windows Server Active Directory with two domain controllers, an LDAP-authenticated web proxy and Nagios XI monitoring |
+| [Smart campus manager](https://github.com/danielkosatka/iot-device-management-cpp) | C++ command-line app for managing devices by room, using the Factory Method pattern |
+
+## Skills
+
+| | |
+|---|---|
+| Security | Detection rules, MITRE ATT&CK, log analysis, malware analysis (Ghidra, FLARE VM), penetration testing labs (Nmap, Hydra), EnCase, ISO 27001 and NIST CSF risk assessment |
+| Cloud and infrastructure | AWS CloudTrail and IAM, Azure VMs, Docker, Kubernetes (k3s), Ansible, Linux, Windows Server, Active Directory |
+| Code | Python, C++, SQL, PHP, JavaScript, Git |
+| Learning now | Terraform, Prowler, CompTIA Security+ |
